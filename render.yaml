@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: chaos-relay
+    env: docker
+    plan: free
+    region: oregon
+    
+    buildCommand: cargo build --release
+    startCommand: ./target/release/party_relay
+    
+    envVars:
+      - key: RELAY_PORT
+        value: 3000
+      - key: RELAY_HOST
+        value: 0.0.0.0
+      - key: RUST_LOG
+        value: info
+    
+    healthCheckPath: /health
+    healthCheckInterval: 30
